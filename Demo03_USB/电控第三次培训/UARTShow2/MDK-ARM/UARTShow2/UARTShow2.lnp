@@ -1,0 +1,22 @@
+--cpu Cortex-M3
+"uartshow2\startup_stm32f103xb.o"
+"uartshow2\main.o"
+"uartshow2\stm32f1xx_it.o"
+"uartshow2\stm32f1xx_hal_msp.o"
+"uartshow2\stm32f1xx_hal_gpio_ex.o"
+"uartshow2\stm32f1xx_hal_uart.o"
+"uartshow2\stm32f1xx_hal.o"
+"uartshow2\stm32f1xx_hal_rcc.o"
+"uartshow2\stm32f1xx_hal_rcc_ex.o"
+"uartshow2\stm32f1xx_hal_gpio.o"
+"uartshow2\stm32f1xx_hal_dma.o"
+"uartshow2\stm32f1xx_hal_cortex.o"
+"uartshow2\stm32f1xx_hal_pwr.o"
+"uartshow2\stm32f1xx_hal_flash.o"
+"uartshow2\stm32f1xx_hal_flash_ex.o"
+"uartshow2\stm32f1xx_hal_exti.o"
+"uartshow2\system_stm32f1xx.o"
+--strict --scatter "UARTShow2\UARTShow2.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "UARTShow2.map" -o UARTShow2\UARTShow2.axf
