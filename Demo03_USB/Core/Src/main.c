@@ -71,11 +71,11 @@ osThreadId_t task04_handle;
 osThreadId_t task_change_handle;
 osThreadId_t SG90_Control_handle;
 //osThreadId_t USB_Receive_handle;
-osThreadId_t USB_Send_handle;
+//osThreadId_t USB_Send_handle;
 osSemaphoreId_t sema01;
 osMessageQueueId_t msg01;
-osMessageQueueId_t USB_DATA_QUEUE;
-osMessageQueueId_t USB_NUM_QUEUE;
+//osMessageQueueId_t USB_DATA_QUEUE;
+//osMessageQueueId_t USB_NUM_QUEUE;
 osMessageQueueId_t CONTENT_DATA_QUEUE;
 osMessageQueueId_t CONTENT_LEN_QUEUE;
 uint8_t rx1_count = 0;
@@ -101,7 +101,7 @@ static void task02(void *pv);
 static void task04(void *pv);
 static void task_change(void *pv);
 //void USB_Receive(void *contdata,void *contlen);
-void USB_Send(void *pv);
+//void USB_Send(void *pv);
 static void string_compare(uint8_t *pstr1, uint8_t *pstr2,
                            uint8_t len1, uint8_t len2,
                            uint8_t *max_len,uint8_t **max_loc);
@@ -168,8 +168,8 @@ int main(void)
   /* USER CODE BEGIN RTOS_QUEUES */
   /* add queues, ... */
   msg01 = osMessageQueueNew(8, 2, NULL);
-  USB_DATA_QUEUE = osMessageQueueNew(512, 1, NULL);
-  USB_NUM_QUEUE = osMessageQueueNew(64, 1, NULL);
+  //USB_DATA_QUEUE = osMessageQueueNew(512, 1, NULL);
+  //USB_NUM_QUEUE = osMessageQueueNew(64, 1, NULL);
   CONTENT_DATA_QUEUE = osMessageQueueNew(512, 1, NULL);
   CONTENT_LEN_QUEUE = osMessageQueueNew(64, 1, NULL);
   /* USER CODE END RTOS_QUEUES */
@@ -186,7 +186,7 @@ int main(void)
   task_change_handle = osThreadNew(task_change, NULL, NULL);
   SG90_Control_handle = osThreadNew(SG90_Control, NULL, NULL);
   //USB_Receive_handle = osThreadNew(USB_Receive, NULL, NULL);
-  USB_Send_handle = osThreadNew(USB_Send, NULL, NULL);
+  //USB_Send_handle = osThreadNew(USB_Send, NULL, NULL);
   /* USER CODE END RTOS_THREADS */
 
   /* USER CODE BEGIN RTOS_EVENTS */
@@ -450,6 +450,7 @@ void task_change(void *pv){
     }
   }
 }
+/*
 void STR_SEND(uint8_t *str,uint8_t len){
   for (int i = 0; i< len; i++) {
   osMessageQueuePut(USB_DATA_QUEUE, &str[i], 0, osWaitForever);
@@ -492,6 +493,7 @@ static void string_compare(uint8_t *pstr1, uint8_t *pstr2,
   }
   
 }
+  */
 void task01(void *pv){
   uint8_t order[3];
   for(;;){
@@ -660,7 +662,7 @@ void USB_Receive(void *contdata){
   移植方法：初始化两个队列USB_NUM_QUEUE和USB_DATA_QUEUE
   使用注意事项：先传数据再传数据量（NUM）。否则会报错直接进错误处理。
 */
-
+/*
 void USB_Send(void *pv){
   uint8_t READY_TO_SEND[64];
   int i_MAX = 0;
@@ -683,6 +685,7 @@ void USB_Send(void *pv){
   }
   return;
 }
+  */
 /* USER CODE END 4 */
 
 /* USER CODE BEGIN Header_StartDefaultTask */
