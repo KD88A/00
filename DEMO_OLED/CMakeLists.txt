@@ -66,3 +66,9 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
 
     # Add user defined libraries
 )
+target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+Core/Src/kd88a_usbsend.c
+Core/Src/kd88a_oled.c
+Core/Inc/kd88a_oled.h
+
+)
