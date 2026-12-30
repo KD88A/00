@@ -32,7 +32,11 @@ message("Build type: " ${CMAKE_BUILD_TYPE})
 enable_language(C ASM)
 
 # Create an executable object type
-add_executable(${CMAKE_PROJECT_NAME})
+add_executable(${CMAKE_PROJECT_NAME}
+    Core/Src/flash_driver.c
+    Core/Inc/can_demo.h
+    Core/Src/can_demo.c
+    Core/Inc/kd88a_usb.h)
 
 # Add STM32CubeMX generated sources
 add_subdirectory(cmake/stm32cubemx)
@@ -68,4 +72,8 @@ target_link_libraries(${CMAKE_PROJECT_NAME}
 )
 target_sources(${CMAKE_PROJECT_NAME} PRIVATE
 Core/Src/kd88a_oled.c
+Core/Src/kd88a_usb.c
+Core/Src/can_demo.c
+Core/Src/flash_driver.c
 )
+target_link_options(${CMAKE_PROJECT_NAME} PRIVATE -u _printf_float)

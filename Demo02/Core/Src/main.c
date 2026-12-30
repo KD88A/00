@@ -643,6 +643,7 @@ static void task03(void *pv){
   osDelay(20);
   }
 }
+
 static void task04(void *pv){
   uint32_t t = 0;
   uint8_t status = 0;

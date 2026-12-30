@@ -1,0 +1,26 @@
+osThreadId_t SG90_Control_handle;
+osMessageQueueId_t msg_SG90;
+uint32_t pwm_maxwidthchange = 20;
+
+msg_SG90 = osMessageQueueNew(8, 4, NULL);
+
+void SG90_Control(void *pv){
+  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
+  __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, 1500);
+  uint16_t pwm_widthaim = 0;
+  uint32_t pwm_widthnow = 0;
+  for (; ; ) {
+    osMessageQueueGet(msg_SG90, &pwm_widthaim, NULL, 0);
+    if(pwm_widthaim - pwm_widthnow <= pwm_maxwidthchange || pwm_widthaim - pwm_widthnow >= -pwm_maxwidthchange){
+      pwm_widthnow = pwm_widthaim;
+    }else{
+      if (pwm_widthaim - pwm_widthnow>0) {
+      pwm_widthnow = pwm_widthnow + pwm_maxwidthchange;
+      }else{
+        pwm_widthnow = pwm_widthnow - pwm_maxwidthchange;
+      }
+    }
+    __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, pwm_widthnow);
+    osDelay(20);
+  }
+}

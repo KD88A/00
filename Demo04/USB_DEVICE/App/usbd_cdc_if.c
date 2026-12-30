@@ -22,7 +22,12 @@
 #include "usbd_cdc_if.h"
 
 /* USER CODE BEGIN INCLUDE */
-
+#include <kd88a.h>
+#include <kd88a_usb.h>
+#include <stdint.h>
+extern osThreadId_t USB_Send_handle;
+extern osMessageQueueId_t CONTENT_DATA_QUEUE;
+extern osMessageQueueId_t CONTENT_LEN_QUEUE;
 /* USER CODE END INCLUDE */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -30,6 +35,7 @@
 /* Private macro -------------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+static uint32_t string_length = 0;
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE END PV */
@@ -263,6 +269,19 @@ static int8_t CDC_Receive_FS(uint8_t* Buf, uint32_t *Len)
   /* USER CODE BEGIN 6 */
   USBD_CDC_SetRxBuffer(&hUsbDeviceFS, &Buf[0]);
   USBD_CDC_ReceivePacket(&hUsbDeviceFS);
+  
+  for (int i = 0; i<*Len; i++) {
+    osMessageQueuePut(CONTENT_DATA_QUEUE, &Buf[i], 0, 0);
+      string_length++;
+      if(Buf[i] == '\n'||Buf[i] == '\0'){
+        osMessageQueuePut(CONTENT_LEN_QUEUE, &string_length, 0, 0);
+        string_length = 0;
+      }
+      //检测到 0x00（\0） 或 0x10（\n）后发一次长度
+  }
+
+
+
   return (USBD_OK);
   /* USER CODE END 6 */
 }
@@ -311,6 +330,7 @@ static int8_t CDC_TransmitCplt_FS(uint8_t *Buf, uint32_t *Len, uint8_t epnum)
   UNUSED(Buf);
   UNUSED(Len);
   UNUSED(epnum);
+  osThreadFlagsSet(USB_Send_handle, 1);
   /* USER CODE END 13 */
   return result;
 }

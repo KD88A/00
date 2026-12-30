@@ -1,6 +1,16 @@
-#include "stm32f407xx.h"
-#include "stm32f4xx_hal.h"
-#include "stm32f4xx_hal_i2c.h"
+/*
+将以下内容放在main中：
+#include <kd88a_oled.h>
+
+
+将以下内容放在cmakelists中：
+target_sources(${CMAKE_PROJECT_NAME} PRIVATE
+Core/Src/kd88a_oled.c
+)
+
+
+*/
+
 #include <kd88a.h>
 #include <kd88a_oled.h>
 #include <System5x7.h>
