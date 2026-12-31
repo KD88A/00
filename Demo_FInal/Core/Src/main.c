@@ -524,8 +524,10 @@ void MAIN_TASK(void *pv){
       mode = 2;
       line = 0;
     }else if(mode == 5){
-
+        uint8_t can_data[8] = {0xAA};
+        CAN_SEND(can_data);
       for (int i = 0; i<5; i++) {
+        
         if(osMessageQueueGet(CAN_READ_DATA_QUEUE, &can_read[i], 0, 1500) != osOK){
           can_read[i] = 0xFFFF;
         }
@@ -539,6 +541,9 @@ void MAIN_TASK(void *pv){
         }
 
 
+      }
+      while(mode == 5){
+        osDelay(10);
       }
 
     }else if(mode == 3){
@@ -707,8 +712,7 @@ void KEY_CHECK(void *pv){
           break;
           case 2:
           mode = 5;
-          uint8_t can_data[8] = {0xAA};
-          CAN_SEND(can_data);
+
           line = 0;
           break;
           case 3:
