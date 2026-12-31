@@ -14,17 +14,23 @@ Core/Src/kd88a_oled.c
 
 
 #include "cmsis_os2.h"
+
 #include <kd88a.h>
 #include <kd88a_oled.h>
 #include <System5x7.h>
 #include <stdint.h>
 #include <string.h>
+#include <oled_smile.h>
 
 #define OLED_I2C_ADDR (0x3CU << 1)
 extern volatile int8_t line; 
+extern const uint8_t oled_smile[1024];
 uint8_t oled_pixels_new[1024];
 uint8_t oled_pixels_old[1024];
-
+uint8_t command_init[] = {
+  0x21, 0x00, 0x7F,
+  0x22, 0x00, 0x07
+  };
 I2C_HandleTypeDef *hi2c_default;
 uint8_t OLED_Init(I2C_HandleTypeDef *hi2c){
     hi2c_default = hi2c;
@@ -112,10 +118,7 @@ QUICK REFRESH
 DMA快刷函数：需要设置中断回调，需要RTOS
 */
 void OLED_STR_QREFRESH(uint8_t *string){
-  uint8_t command_init[] = {
-  0x21, 0x00, 0x7F,
-  0x22, 0x00, 0x07
-  };
+
   uint8_t line_tmp = line;
   uint8_t force_refresh_flag = 0;
   memcpy(oled_pixels_old, oled_pixels_new, sizeof oled_pixels_old);
@@ -177,4 +180,9 @@ void OLED_STR_QREFRESH(uint8_t *string){
 
   HAL_I2C_Mem_Write(hi2c_default, OLED_I2C_ADDR, 0x00, I2C_MEMADD_SIZE_8BIT, command_init, sizeof command_init, 100);
 
+}
+void SPECIAL_OLED(void){
+  memcpy(oled_pixels_new, oled_smile, 1024);
+  HAL_I2C_Mem_Write(hi2c_default, OLED_I2C_ADDR, 0x00, I2C_MEMADD_SIZE_8BIT, command_init, sizeof command_init, 300);
+  HAL_I2C_Mem_Write(hi2c_default, OLED_I2C_ADDR, 0x40, I2C_MEMADD_SIZE_8BIT, oled_pixels_new, sizeof oled_smile, 300);
 }

@@ -19,6 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "cmsis_os.h"
+#include "cmsis_os2.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -517,11 +518,13 @@ void MAIN_TASK(void *pv){
         osDelay(1000);
         countdown--;  
       }
+      mode = 128;
+      
+      osDelay(3000);
       mode = 2;
       line = 0;
     }else if(mode == 5){
-      can_data[0] = 0xAA;
-      CAN_SEND(can_data);
+
       for (int i = 0; i<5; i++) {
         if(osMessageQueueGet(CAN_READ_DATA_QUEUE, &can_read[i], 0, 1500) != osOK){
           can_read[i] = 0xFFFF;
@@ -548,6 +551,8 @@ void MAIN_TASK(void *pv){
         countdown--;
         osDelay(1000);
       }
+      mode = 128;
+      osDelay(3000);
       mode = 0;
       line = 0;
     }
@@ -607,6 +612,9 @@ void OLED_TASK(void *pv){
         "%.1f\n"
         "exit\n"
         ,can_read[0],can_read[1],can_read[2],can_read[3],can_read[4]);
+    }else if(mode == 128){
+      SPECIAL_OLED();
+      continue;
     }else{
       strcpy(oled_string, "ERROR!");
     }
@@ -699,6 +707,8 @@ void KEY_CHECK(void *pv){
           break;
           case 2:
           mode = 5;
+          uint8_t can_data[8] = {0xAA};
+          CAN_SEND(can_data);
           line = 0;
           break;
           case 3:
